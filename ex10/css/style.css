@@ -1,0 +1,135 @@
+:root {
+  --xanh-co-vit: #0f766e;
+  --trang: #FFFFFF;
+  --xam-nhat: #e2e8f0;
+  --chu: #334155;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background: #EAF0F7;
+  color: var(--chu);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+.the-form {
+  width: 660px;
+  max-width: 100%;
+  margin: 0 auto;
+  background: var(--trang);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.the-form header {
+  padding: 20px 26px;
+  background: var(--xanh-co-vit);
+  color: var(--trang);
+}
+
+.the-form header h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.the-form header p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.the-form form {
+  padding: 22px 26px 26px;
+}
+
+.dong2-cot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.truong {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.truong label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--xam-nhat);
+  border-radius: 6px;
+  color: #111111;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--xanh-co-vit);
+  outline: 2px solid rgba(15, 118, 110, 0.25);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.dong-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.dong-checkbox label {
+  font-size: 13px;
+}
+
+.dong-nut {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.nut-gui {
+  background: var(--xanh-co-vit);
+  color: var(--trang);
+  font-weight: bold;
+}
+
+.nut-nhap-lai {
+  background: var(--xam-nhat);
+  color: var(--chu);
+}
+
+@media (max-width: 560px) {
+  .dong2-cot {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
