@@ -1,0 +1,153 @@
+:root {
+  --xanh: #1668C1;
+  --trang: #FFFFFF;
+  --vien: #DCE6F4;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  background: #E9EEF7;
+  color: #111111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+.trang {
+  max-width: 940px;
+  margin: 0 auto;
+  background: var(--trang);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.dau-trang {
+  padding: 16px 20px;
+  border-bottom: 2px solid var(--xanh);
+}
+
+.dau-trang h1 {
+  margin: 0;
+  color: var(--xanh);
+  font-size: 24px;
+}
+
+.bocuc {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+}
+
+.menu {
+  padding: 16px 14px;
+  border-right: 1px solid var(--vien);
+  background: #F5F8FD;
+}
+
+.menu-nhan {
+  margin: 0 0 8px;
+  color: #777777;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu li {
+  margin: 0 0 6px;
+}
+
+.menu a {
+  color: var(--xanh);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+.noi-dung {
+  padding: 16px 18px;
+}
+
+.thanh-tieu-de {
+  margin: 0 0 12px;
+  padding: 7px 12px;
+  background: var(--xanh);
+  color: var(--trang);
+  font-size: 15px;
+  font-weight: normal;
+}
+
+.bai {
+  display: grid;
+  grid-template-columns: 1fr 140px;
+  gap: 16px;
+  align-items: start;
+  padding: 0 0 14px;
+  margin: 0 0 14px;
+  border-bottom: 1px dashed var(--vien);
+}
+
+.bai h3 {
+  margin: 0 0 4px;
+  color: var(--xanh);
+  font-size: 14px;
+}
+
+.bai p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.bai img {
+  display: block;
+  width: 140px;
+  height: auto;
+}
+
+.dang-cap-nhat {
+  margin: 0 0 14px;
+  color: #666666;
+}
+
+.ve-dau {
+  margin: 0 0 22px;
+  text-align: right;
+}
+
+.ve-dau a {
+  color: var(--xanh);
+}
+
+@media (max-width: 640px) {
+  .bocuc {
+    grid-template-columns: 1fr;
+  }
+
+  .menu {
+    border-right: 0;
+    border-bottom: 1px solid var(--vien);
+  }
+
+  .bai {
+    grid-template-columns: 1fr 100px;
+  }
+
+  .bai img {
+    width: 100px;
+  }
+}
