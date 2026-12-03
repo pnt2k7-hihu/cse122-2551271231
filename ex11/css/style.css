@@ -1,0 +1,80 @@
+:root {
+  --nen: #0f172a;
+  --chu: #e2e8f0;
+  --chu-phu: #94a3b8;
+  --the: #1e293b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 36px 16px;
+  background: var(--nen);
+  color: var(--chu);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.thu-vien {
+  width: 1000px;
+  max-width: 100%;
+  margin: 0 auto;
+  background: var(--nen);
+  color: var(--chu);
+}
+
+.thu-vien header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.thu-vien header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.thu-vien header p {
+  margin: 0;
+  color: var(--chu-phu);
+  font-size: 14px;
+}
+
+.luoi-anh {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+figure {
+  margin: 0;
+  background: var(--the);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+figcaption {
+  padding: 12px 14px;
+  color: var(--chu);
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .luoi-anh {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .luoi-anh {
+    grid-template-columns: 1fr;
+  }
+}
