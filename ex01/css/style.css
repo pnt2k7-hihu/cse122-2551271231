@@ -1,36 +1,48 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bài 01: Trang thơ “Bốn mùa”</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <article class="khung-tho">
-    <h1>BỐN MÙA</h1>
+:root {
+  --do: #D40000;
+  --xanh: #0033CC;
+  --nen-vang: #FFFDE7;
+  --nen-hong: #FFD9E6;
+  --vien: #9E9E9E;
+}
 
-    <p class="kho xanh">
-      Xuân về hoa nở khắp trời<br>
-      Hạ sang nắng cháy rạng ngời phố quen<br>
-      Thu về lá rụng bên thềm
-    </p>
+body {
+  display: flex;
+  justify-content: center;
+  margin: 20px;
+}
 
-    <hr>
+.khung-tho {
+  width: 640px;
+  padding: 24px;
+  background: var(--nen-vang);
+  border: 1px solid var(--vien);
+  text-align: center;
+}
 
-    <p class="kho do">
-      Đông sang gió lạnh bên em đợi chờ<br>
-      Bốn mùa là bốn giấc mơ<br>
-      Thời gian đi mãi ta chờ đợi ai
-    </p>
+h1 {
+  margin: 0 0 20px;
+  padding: 6px 0;
+  font-size: 26px;
+  color: var(--do);
+  background: var(--nen-hong);
+}
 
-    <hr>
+.kho {
+  font-style: italic;
+  line-height: 1.7;
+}
 
-    <p class="kho xanh">
-      Một năm rồi lại một năm<br>
-      Vẫn còn câu hát thì thầm quê hương<br>
-      Chờ xuân nắng mới soi đường
-    </p>
-  </article>
-</body>
-</html>
+.xanh {
+  color: var(--xanh);
+}
+
+.do {
+  color: var(--do);
+}
+
+hr {
+  width: 55%;
+  border: none;
+  border-top: 1px solid var(--xanh);
+}
