@@ -1,0 +1,147 @@
+:root {
+  --do: #C62828;
+  --do-dam: #8E0000;
+  --trang: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--trang);
+  color: #222222;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+.trang {
+  display: grid;
+  grid-template-columns: 200px 1fr 170px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "banner banner banner"
+    "menu main qc";
+  min-height: 100vh;
+}
+
+/* Vùng 1: Banner */
+.banner {
+  grid-area: banner;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background-color: var(--do);
+  background-image: url("../images/Nen_banner.jpg");
+  background-size: cover;
+  color: var(--trang);
+}
+
+.banner .logo {
+  width: 48px;
+  height: 48px;
+}
+
+.banner h1 {
+  margin: 0;
+  font-size: 18px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Vùng 2: Menu dọc */
+.menu {
+  grid-area: menu;
+  background: linear-gradient(180deg, var(--do), var(--do-dam));
+}
+
+.menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.menu a {
+  display: block;
+  padding: 10px 14px;
+  color: var(--trang);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Vùng 3: Nội dung chính */
+.main {
+  grid-area: main;
+  padding: 16px 18px;
+}
+
+.main h2 {
+  margin: 0 0 12px;
+  color: var(--do);
+  font-size: 18px;
+}
+
+.bai-tap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 0 0 14px;
+  padding: 8px 18px 8px 32px;
+  background: #ffe08a;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.bai-tap a {
+  color: #222222;
+  text-decoration: none;
+}
+
+.noi-dung {
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.noi-dung p {
+  margin: 0 0 10px;
+}
+
+.giua {
+  text-align: center;
+}
+
+/* Vùng 4: Quảng cáo */
+.qc {
+  grid-area: qc;
+  padding: 12px;
+}
+
+.qc img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+/* Thiết bị di động: gộp về 1 cột */
+@media (max-width: 768px) {
+  .trang {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "banner"
+      "menu"
+      "main"
+      "qc";
+  }
+}
