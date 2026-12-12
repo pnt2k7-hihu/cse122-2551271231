@@ -1,0 +1,103 @@
+:root {
+  --cam: #E65100;
+  --xanh: #2E7D32;
+  --nen-hop: #f4fbf4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background: #fffdf7;
+  color: #222222;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.trang {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* Tiêu đề chính 2 dòng */
+h1 {
+  margin: 0 0 18px;
+  color: var(--cam);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 span {
+  display: block;
+  font-size: 0.6em;
+  font-weight: 400;
+}
+
+/* Bố cục bài báo 2 cột: 2fr 1fr */
+.cot-bai {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.cot-bai p {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+/* Chữ cái đầu rơi: chỉ áp dụng cho đoạn văn đầu tiên */
+.cot-bai p:first-of-type::first-letter {
+  float: left;
+  padding: 0.1rem 0.4rem 0 0;
+  color: var(--cam);
+  font-size: 3rem;
+  font-weight: bold;
+  line-height: 0.85;
+}
+
+.cot-anh img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Hộp phụ: danh sách chia 2 cột */
+.hop-phu {
+  padding: 14px 20px 16px;
+  background: var(--nen-hop);
+  border: 2px solid var(--xanh);
+  border-radius: 8px;
+}
+
+.hop-phu h2 {
+  margin: 0 0 8px;
+  color: var(--xanh);
+  font-size: 16px;
+  font-style: italic;
+}
+
+.hop-phu ul {
+  columns: 2;
+  column-gap: 32px;
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+@media (max-width: 640px) {
+  .cot-bai {
+    grid-template-columns: 1fr;
+  }
+
+  .hop-phu ul {
+    columns: 1;
+  }
+}
