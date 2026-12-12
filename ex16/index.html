@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 16: Ứng dụng Quản lý danh sách việc cần làm (Todo List)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <article class="ung-dung">
+    <header>
+      <h1>Danh sách việc cần làm</h1>
+      <p>Thêm việc mới, đánh dấu hoàn thành hoặc xoá — tất cả bằng JavaScript.</p>
+    </header>
+
+    <form class="thanh-nhap" id="formThem" autocomplete="off">
+      <input type="text" id="viecMoi" placeholder="Nhập công việc mới..." aria-label="Công việc mới">
+      <button type="submit">Thêm</button>
+    </form>
+
+    <ul class="ds-viec" id="dsViec"></ul>
+
+    <div class="chan-trang" id="chanTrang"></div>
+  </article>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
