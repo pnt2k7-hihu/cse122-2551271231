@@ -1,0 +1,26 @@
+# Hệ điều hành
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Trình soạn thảo / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Thư viện và tệp sinh ra khi build
+node_modules/
+dist/
+build/
+
+# Nhật ký và biến môi trường
+*.log
+npm-debug.log*
+.env
+.env.*
+
+# Tệp tạm / sao lưu
+*.tmp
+*.bak
+*~
