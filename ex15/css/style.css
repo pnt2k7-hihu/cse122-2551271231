@@ -1,0 +1,114 @@
+:root {
+  --nen-vo: #111827;
+  --man-hinh: #022c22;
+  --chu-man-hinh: #4ade80;
+  --so: #25313f;
+  --phep-tinh: #0d6efd;
+  --xoa: #dc2626;
+  --bang: #16a34a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: #0b1220;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Vỏ máy tính */
+.maytinh {
+  width: 320px;
+  max-width: 100%;
+  padding: 18px;
+  background: var(--nen-vo);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Màn hình hiển thị */
+.man-hinh {
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  background: var(--man-hinh);
+  color: var(--chu-man-hinh);
+  border-radius: 10px;
+  font-family: "Courier New", Consolas, monospace;
+  text-align: right;
+  overflow: hidden;
+}
+
+.phep-tinh {
+  min-height: 22px;
+  font-size: 15px;
+  opacity: 0.75;
+  word-break: break-all;
+}
+
+.ket-qua {
+  min-height: 42px;
+  margin-top: 4px;
+  font-size: 34px;
+  font-weight: bold;
+  line-height: 1.2;
+  word-break: break-all;
+}
+
+/* Bàn phím lưới 4 cột x 5 hàng */
+.ban-phim {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.nut {
+  height: 56px;
+  border: 0;
+  border-radius: 10px;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 20px;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.nut:hover {
+  filter: brightness(1.2);
+}
+
+.nut:active {
+  transform: scale(0.95);
+}
+
+.nut:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 2px;
+}
+
+.so {
+  background: var(--so);
+}
+
+.pt {
+  background: var(--phep-tinh);
+}
+
+.xoa {
+  background: var(--xoa);
+}
+
+.bang {
+  background: var(--bang);
+}
+
+/* Nút 0 chiếm 2 cột */
+.nut-0 {
+  grid-column: span 2;
+}
