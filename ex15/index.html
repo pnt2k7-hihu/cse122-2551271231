@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 15: Ứng dụng Máy tính bỏ túi đơn giản (Calculator)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="maytinh">
+    <div class="man-hinh" aria-live="polite">
+      <div class="phep-tinh" id="phepTinh">&nbsp;</div>
+      <div class="ket-qua" id="ketQua">0</div>
+    </div>
+
+    <div class="ban-phim" id="banPhim">
+      <button type="button" class="nut xoa" data-phim="C" aria-label="Xóa tất cả">C</button>
+      <button type="button" class="nut pt" data-phim="()" aria-label="Dấu ngoặc">( )</button>
+      <button type="button" class="nut pt" data-phim="%" aria-label="Phần trăm">%</button>
+      <button type="button" class="nut pt" data-phim="/" aria-label="Chia">÷</button>
+
+      <button type="button" class="nut so" data-phim="7">7</button>
+      <button type="button" class="nut so" data-phim="8">8</button>
+      <button type="button" class="nut so" data-phim="9">9</button>
+      <button type="button" class="nut pt" data-phim="*" aria-label="Nhân">×</button>
+
+      <button type="button" class="nut so" data-phim="4">4</button>
+      <button type="button" class="nut so" data-phim="5">5</button>
+      <button type="button" class="nut so" data-phim="6">6</button>
+      <button type="button" class="nut pt" data-phim="-" aria-label="Trừ">−</button>
+
+      <button type="button" class="nut so" data-phim="1">1</button>
+      <button type="button" class="nut so" data-phim="2">2</button>
+      <button type="button" class="nut so" data-phim="3">3</button>
+      <button type="button" class="nut pt" data-phim="+" aria-label="Cộng">+</button>
+
+      <button type="button" class="nut so nut-0" data-phim="0">0</button>
+      <button type="button" class="nut so" data-phim="." aria-label="Dấu thập phân">.</button>
+      <button type="button" class="nut bang" data-phim="=" aria-label="Bằng">=</button>
+    </div>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
