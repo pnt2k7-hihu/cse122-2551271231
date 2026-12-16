@@ -1,0 +1,216 @@
+/* ===== 1. Biến màu và thiết lập chung ===== */
+:root {
+  --nen: #f3f5fa;
+  --khung: #ffffff;
+  --vien: #e3e7ee;
+  --chu: #1b2433;
+  --chu-phu: #667085;
+  --cham: #4f46e5;
+  --cham-chu: #4f46e5;
+  --badge-nen: #eef0ff;
+  --nut-nen: #eef1f4;
+  --nut-chu: #1b2433;
+  --bong: rgba(20, 30, 50, 0.10);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background: var(--nen);
+  color: var(--chu);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+/* ===== 2. Khung chứa bảng giá ===== */
+.bang-gia {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 32px 48px;
+  border: 1px solid var(--vien);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--khung), var(--nen));
+}
+
+.dau-trang {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.dau-trang h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+}
+
+.dau-trang p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--chu-phu);
+}
+
+/* ===== 3. Lưới 3 cột, ba thẻ cao bằng nhau ===== */
+.luoi-goi {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* ===== 4. Thẻ gói: Flexbox dọc ===== */
+.plan {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px 24px;
+  background: var(--khung);
+  border: 2px solid var(--vien);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px var(--bong);
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.plan:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px var(--bong);
+}
+
+/* ===== 5. Gói nổi bật ở giữa (.plan.hot) ===== */
+.plan.hot {
+  border: 2px solid #4f46e5;
+  transform: translateY(-10px);
+  box-shadow: 0 12px 30px rgba(79, 70, 229, 0.22);
+}
+
+.plan.hot:hover {
+  transform: translateY(-14px);
+  box-shadow: 0 16px 36px rgba(79, 70, 229, 0.30);
+}
+
+/* ===== 6. Nội dung trong thẻ ===== */
+.badge {
+  align-self: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--badge-nen);
+  color: var(--cham-chu);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ten-goi {
+  margin: 12px 0 4px;
+  font-size: 18px;
+}
+
+.price {
+  margin: 0;
+}
+
+.price .so {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.price .don-vi {
+  margin-left: 4px;
+  font-size: 13px;
+  color: var(--chu-phu);
+}
+
+/* Danh sách quyền lợi chiếm hết chỗ trống để nút xuống đáy */
+.features {
+  flex: 1;
+  margin: 16px 0 24px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--chu-phu);
+}
+
+.features li {
+  padding: 6px 0;
+}
+
+/* ===== 7. Nút ===== */
+.btn {
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--nut-nen);
+  color: var(--nut-chu);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, filter 0.2s ease;
+}
+
+.btn:hover {
+  filter: brightness(0.95);
+}
+
+.btn:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #4338ca;
+  filter: none;
+}
+
+/* ===== 8. Màn hình hẹp (≤ 768px): 1 cột, bỏ nâng gói Pro ===== */
+@media (max-width: 768px) {
+  .bang-gia {
+    padding: 28px 16px 32px;
+  }
+
+  .luoi-goi {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .plan.hot {
+    transform: none;
+  }
+
+  .plan.hot:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* ===== 9. Chế độ tối ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nen: #10131a;
+    --khung: #1a1f2b;
+    --vien: #2a3140;
+    --chu: #e8edf5;
+    --chu-phu: #9aa5b8;
+    --cham-chu: #a5b4fc;
+    --badge-nen: rgba(99, 102, 241, 0.2);
+    --nut-nen: #262d3b;
+    --nut-chu: #e8edf5;
+    --bong: rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ===== 10. Giảm chuyển động theo cài đặt người dùng ===== */
+@media (prefers-reduced-motion: reduce) {
+  .plan,
+  .btn {
+    transition: none;
+  }
+}
