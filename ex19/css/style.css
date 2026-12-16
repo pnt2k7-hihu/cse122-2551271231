@@ -54,3 +54,69 @@ body {
     1px 1px 0 #7a5f00,
     3px 3px 4px rgba(0, 0, 0, 0.35);
 }
+
+/* ===== 5. Khung nội dung viền nét đứt ===== */
+.box {
+  padding: 16px 20px;
+  background: var(--box-bg);
+  border: 2px dashed var(--accent);
+  border-radius: 8px;
+}
+
+.box p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  text-align: justify;
+}
+
+.box p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== 6. Từ khóa địa danh nổi bật ===== */
+.keyword {
+  color: var(--keyword);
+  font-weight: 700;
+}
+
+/* ===== 7. Responsive: màn hình nhỏ chuyển về 1 cột ===== */
+@media (max-width: 700px) {
+  .page {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .photo {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .title {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  .box {
+    margin-bottom: 8px;
+  }
+}
+
+/* ===== 8. Chế độ tối: đổi nền và chữ, giữ màu nhấn ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1814;
+    --text: #e8e4da;
+    --box-bg: #24211b;
+    --keyword: #ff5a6e;
+  }
+
+  .photo img {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.7);
+  }
+
+  .title {
+    text-shadow:
+      1px 1px 0 #5a4600,
+      3px 3px 4px rgba(0, 0, 0, 0.8);
+  }
+}
