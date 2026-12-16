@@ -63,6 +63,20 @@ Fansipan, Đồng bằng sông Cửu Long, Động Phong Nha) xếp trên lướ
 - Lớp phủ tên địa danh bằng `position: absolute` và `linear-gradient`
 - Ảnh bo góc 12px, đổ bóng mềm; hỗ trợ chế độ tối
 
+### Bài 24 – Bảng giá dịch vụ 3 gói chuyên nghiệp (Pricing Table)
+
+Thư mục: [`ex24/`](ex24/)
+
+Trang bảng giá khoá học gồm 3 gói: Starter (0 đ), Pro (499k/tháng, nổi bật) và Team (1.2tr/tháng).
+Bài chỉ dùng HTML và CSS thuần, không dùng ảnh ngoài.
+
+Điểm nổi bật:
+- Lưới 3 cột `repeat(3, 1fr)`, ba thẻ cao bằng nhau
+- Gói Pro nổi bật: viền `2px solid #4f46e5`, nhấc cao `translateY(-10px)`, đổ bóng `rgba(79, 70, 229, 0.22)`
+- Thẻ dùng Flexbox dọc, danh sách quyền lợi `flex: 1` để nút ba thẻ thẳng hàng ở đáy
+- Responsive: dưới 768px chuyển thành 1 cột và bỏ nâng gói Pro
+- Hiệu ứng hover mượt và hỗ trợ chế độ tối
+
 ## Cấu trúc thư mục
 
 ```
