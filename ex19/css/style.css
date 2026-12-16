@@ -30,3 +30,16 @@ body {
   margin: 0 auto;
   align-items: start;
 }
+
+/* ===== 3. Cột trái: ảnh bo góc + bóng đổ ===== */
+.photo {
+  margin: 0;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
