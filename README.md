@@ -9,7 +9,31 @@ Tập hợp các trang web được xây dựng bằng HTML5, CSS3 và JavaScrip
 đi từ cơ bản (thẻ ngữ nghĩa, bố cục Flexbox/Grid) đến tương tác (JavaScript DOM,
 kiểm tra biểu mẫu) và giao diện responsive với Bootstrap.
 
-## Cấu trúc thư mục
+## Công nghệ sử dụng
+
+- HTML5 (thẻ ngữ nghĩa: `main`, `section`, `figure`, `article`)
+- CSS3: Grid, Flexbox, `text-shadow`, `box-shadow`, media query
+- Chế độ tối bằng `prefers-color-scheme`
+
+## Danh sách bài tập
+
+### Bài 19 – Trang địa danh "Mũi Né – Huyền bí và quyến rũ"
+
+Thư mục: [`ex19/`](ex19/)
+
+Trang giới thiệu đồi cát Mũi Né (Phan Thiết, Bình Thuận) với bố cục 2 cột:
+ảnh đồi cát bên trái, tiêu đề và khung nội dung bên phải.
+
+Điểm nổi bật:
+- Bố cục 2 cột bằng CSS Grid: `grid-template-columns: 300px 1fr`
+- Tiêu đề vàng đồng `#C9A227`, cỡ 28px, bóng đổ kép bằng `text-shadow`
+- Khung nội dung viền nét đứt `2px dashed #E07B00`, bo góc 8px
+- Ảnh bo góc 8px, đổ bóng bằng `box-shadow`
+- Từ khóa địa danh (Phan Thiết, Hòn Rơm) được tô đậm màu đỏ
+- Responsive: dưới 700px chuyển thành 1 cột
+- Hỗ trợ chế độ tối
+
+  ## Cấu trúc thư mục
 
 ```
 cse122-2551271231/
