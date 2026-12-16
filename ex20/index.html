@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Phòng thí nghiệm hiệu ứng ảnh: thử 13 hiệu ứng CSS3 filter, transform và SVG filter trên ảnh hoa hồng.">
+  <title>Hiệu ứng ảnh với CSS3 &amp; SVG Filter</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="trang">
+    <h1 class="an-chu">Phòng thí nghiệm hiệu ứng ảnh với CSS3 &amp; SVG Filter</h1>
+
+    <!-- Khung trưng bày ảnh -->
+    <section class="khung-anh">
+      <img id="anh" class="anh fx-gray" src="images/hoahong.gif" alt="Hoa hồng" width="240" height="300">
+      <p class="chu-nghe-thuat">Special For You</p>
+    </section>
+
+    <!-- Thanh 13 nút hiệu ứng -->
+    <div class="thanh-nut" role="group" aria-label="Chọn hiệu ứng ảnh">
+      <button type="button" class="nut active" data-fx="gray" aria-pressed="true">Gray</button>
+      <button type="button" class="nut" data-fx="xray" aria-pressed="false">Xray</button>
+      <button type="button" class="nut" data-fx="invert" aria-pressed="false">Invert</button>
+      <button type="button" class="nut" data-fx="fliph" aria-pressed="false">FlipH</button>
+      <button type="button" class="nut" data-fx="flipv" aria-pressed="false">FlipV</button>
+      <button type="button" class="nut" data-fx="glow" aria-pressed="false">Glow</button>
+      <button type="button" class="nut" data-fx="shadow" aria-pressed="false">Shadow</button>
+      <button type="button" class="nut" data-fx="bold-shadow" aria-pressed="false">Bold Shadow</button>
+      <button type="button" class="nut" data-fx="dropshadow" aria-pressed="false">DropShadow</button>
+      <button type="button" class="nut" data-fx="blur" aria-pressed="false">Blur</button>
+      <button type="button" class="nut" data-fx="wave" aria-pressed="false">Wave</button>
+      <button type="button" class="nut" data-fx="mask" aria-pressed="false">Mask</button>
+      <button type="button" class="nut" data-fx="alpha" aria-pressed="false">Alpha</button>
+    </div>
+  </main>
+
+  <!-- Bộ lọc SVG tạo hiệu ứng gợn sóng (Wave) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="song" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="turbulence" baseFrequency="0.01 0.05" numOctaves="2" seed="3" result="nhieu">
+        <animate attributeName="baseFrequency" dur="6s"
+                 values="0.01 0.05;0.02 0.08;0.01 0.05" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="nhieu" scale="14"
+                         xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <script>
+    // Chọn hiệu ứng: đổi class của ảnh và nút đang sáng
+    const anh = document.getElementById('anh');
+    const cacNut = document.querySelectorAll('.nut');
+    const cacLop = Array.from(cacNut, nut => 'fx-' + nut.dataset.fx);
+
+    cacNut.forEach(nut => {
+      nut.addEventListener('click', () => {
+        anh.classList.remove(...cacLop);
+        anh.classList.add('fx-' + nut.dataset.fx);
+
+        cacNut.forEach(n => {
+          const dangChon = n === nut;
+          n.classList.toggle('active', dangChon);
+          n.setAttribute('aria-pressed', String(dangChon));
+        });
+      });
+    });
+  </script>
+</body>
+</html>
