@@ -1,0 +1,186 @@
+/* ===== 1. Thiết lập chung ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 32px 16px;
+  background: #0b0f12;
+  color: #e6edf3;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.trang {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Tiêu đề chỉ dành cho trình đọc màn hình */
+.an-chu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== 2. Khung trưng bày ảnh ===== */
+.khung-anh {
+  width: 100%;
+  max-width: 420px;
+  padding: 24px 24px 20px;
+  background: #1c2226;
+  border-radius: 12px;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Chữ nghệ thuật: nghiêng, vàng ánh kim chuyển sắc */
+.chu-nghe-thuat {
+  margin: 16px 0 0;
+  font-size: 28px;
+  font-style: italic;
+  line-height: 1.3;
+  background: linear-gradient(90deg, #b8860b, #ffe27a, #d4a017, #fff0a8, #b8860b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ===== 3. Ảnh và các biến hiệu ứng (để chuyển động mượt) ===== */
+.anh {
+  --g: 0;
+  --inv: 0;
+  --blur: 0px;
+  --sx: 0px;
+  --sy: 0px;
+  --sb: 0px;
+  --sc: transparent;
+  --op: 1;
+  --fx: 1;
+  --fy: 1;
+
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  filter: grayscale(var(--g)) invert(var(--inv)) blur(var(--blur))
+          drop-shadow(var(--sx) var(--sy) var(--sb) var(--sc));
+  transform: scale(var(--fx), var(--fy));
+  opacity: var(--op);
+  transition: filter 0.5s ease, transform 0.5s ease, opacity 0.5s ease;
+}
+
+/* ===== 4. Thanh 13 nút ===== */
+.thanh-nut {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 720px;
+}
+
+.nut {
+  padding: 8px 14px;
+  background: #1c2226;
+  color: #e6edf3;
+  border: 1px solid #2d363c;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.nut:hover {
+  background: #2a343a;
+}
+
+.nut:focus-visible {
+  outline: 2px solid #8ab4ff;
+  outline-offset: 2px;
+}
+
+.nut.active {
+  background: #0d6efd;
+  border-color: #0d6efd;
+  color: #ffffff;
+}
+
+/* ===== 5. 13 hiệu ứng ===== */
+/* 1. Gray: ảnh xám */
+.fx-gray       { --g: 1; }
+
+/* 2. Xray: xám rồi đảo màu giống phim X-quang */
+.fx-xray       { --g: 1; --inv: 1; }
+
+/* 3. Invert: đảo màu */
+.fx-invert     { --inv: 1; }
+
+/* 4. FlipH: lật ngang */
+.fx-fliph      { --fx: -1; }
+
+/* 5. FlipV: lật dọc */
+.fx-flipv      { --fy: -1; }
+
+/* 6. Glow: phát sáng vàng */
+.fx-glow       { --sb: 18px; --sc: #ffd34d; }
+
+/* 7. Shadow: bóng đổ nhẹ */
+.fx-shadow     { --sx: 5px; --sy: 5px; --sb: 4px; --sc: rgba(160, 170, 180, 0.7); }
+
+/* 8. Bold Shadow: bóng đổ đậm, cứng cạnh */
+.fx-bold-shadow { --sx: 10px; --sy: 10px; --sb: 0px; --sc: rgba(160, 170, 180, 0.85); }
+
+/* 9. DropShadow: bóng đổ màu xanh, mờ rộng */
+.fx-dropshadow { --sx: 8px; --sy: 8px; --sb: 10px; --sc: #0d6efd; }
+
+/* 10. Blur: làm mờ */
+.fx-blur       { --blur: 3px; }
+
+/* 11. Wave: gợn sóng bằng bộ lọc SVG #song */
+.fx-wave       { filter: url(#song); }
+
+/* 12. Mask: mặt nạ tròn mờ dần ra rìa */
+.fx-mask {
+  -webkit-mask-image: radial-gradient(circle at center, #000 45%, transparent 72%);
+  mask-image: radial-gradient(circle at center, #000 45%, transparent 72%);
+}
+
+/* 13. Alpha: làm trong suốt một nửa */
+.fx-alpha      { --op: 0.5; }
+
+/* ===== 6. Màn hình nhỏ ===== */
+@media (max-width: 480px) {
+  .khung-anh {
+    padding: 16px 12px;
+  }
+
+  .chu-nghe-thuat {
+    font-size: 24px;
+  }
+
+  .nut {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+}
+
+/* ===== 7. Tôn trọng người dùng giảm chuyển động ===== */
+@media (prefers-reduced-motion: reduce) {
+  .anh,
+  .nut {
+    transition: none;
+  }
+}
