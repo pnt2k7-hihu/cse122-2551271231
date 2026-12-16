@@ -49,6 +49,20 @@ Bold Shadow, DropShadow, Blur, Wave, Mask, Alpha. Bấm nút để đổi hiệu
 - Chuyển hiệu ứng mượt bằng `transition` kết hợp biến CSS (`--g`, `--inv`, ...)
 - Đổi hiệu ứng bằng JavaScript thuần, nút điều khiển có `aria-pressed`
 
+### Bài 23 – Thư viện ảnh nghệ thuật với hiệu ứng Hover Zoom
+
+Thư mục: [`ex23/`](ex23/)
+
+Trang thư viện 6 ảnh danh thắng Việt Nam (Vịnh Hạ Long, Hang Sơn Đoòng, Thác Bản Giốc,
+Fansipan, Đồng bằng sông Cửu Long, Động Phong Nha) xếp trên lưới 3 cột.
+
+Điểm nổi bật:
+- Lưới 3 cột bằng CSS Grid, chuyển 2 cột và 1 cột trên màn hình nhỏ
+- Cắt ảnh tràn khung bằng `overflow: hidden` và `object-fit: cover`
+- Phóng to ảnh mượt khi rê chuột: `.o-anh:hover img { transform: scale(1.12); }`
+- Lớp phủ tên địa danh bằng `position: absolute` và `linear-gradient`
+- Ảnh bo góc 12px, đổ bóng mềm; hỗ trợ chế độ tối
+
 ## Cấu trúc thư mục
 
 ```
