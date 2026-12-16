@@ -43,3 +43,14 @@ body {
   border-radius: 8px;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
 }
+
+/* ===== 4. Tiêu đề: vàng đồng + bóng đổ kép nổi khối ===== */
+.title {
+  margin: 0 0 16px;
+  font-size: 28px;
+  line-height: 1.3;
+  color: var(--title);
+  text-shadow:
+    1px 1px 0 #7a5f00,
+    3px 3px 4px rgba(0, 0, 0, 0.35);
+}
