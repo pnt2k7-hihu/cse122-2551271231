@@ -1,0 +1,119 @@
+/* ===== 1. Biến màu và thiết lập chung ===== */
+:root {
+  --nen: #f5f8fc;
+  --chu: #1b2433;
+  --chu-phu: #5b6678;
+  --bong: rgba(20, 30, 50, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background: var(--nen);
+  color: var(--chu);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.trang {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* ===== 2. Đầu trang ===== */
+.dau-trang {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.dau-trang h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+}
+
+.dau-trang p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--chu-phu);
+}
+
+/* ===== 3. Lưới ảnh 3 cột ===== */
+.luoi-anh {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* ===== 4. Ô ảnh: bo góc, đổ bóng, cắt tràn ===== */
+.o-anh {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px var(--bong);
+}
+
+.o-anh img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* ===== 5. Hiệu ứng phóng to khi rê chuột ===== */
+.o-anh:hover img {
+  transform: scale(1.12);
+}
+
+/* ===== 6. Lớp phủ tên địa danh ở đáy ảnh ===== */
+.lop-phu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 12px 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* ===== 7. Responsive ===== */
+@media (max-width: 800px) {
+  .luoi-anh {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .luoi-anh {
+    grid-template-columns: 1fr;
+  }
+
+  .dau-trang h1 {
+    font-size: 24px;
+  }
+}
+
+/* ===== 8. Chế độ tối ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nen: #12161d;
+    --chu: #e8edf5;
+    --chu-phu: #9aa5b8;
+    --bong: rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* ===== 9. Giảm chuyển động theo cài đặt người dùng ===== */
+@media (prefers-reduced-motion: reduce) {
+  .o-anh img {
+    transition: none;
+  }
+}
