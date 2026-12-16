@@ -33,7 +33,23 @@ Trang giới thiệu đồi cát Mũi Né (Phan Thiết, Bình Thuận) với b�
 - Responsive: dưới 700px chuyển thành 1 cột
 - Hỗ trợ chế độ tối
 
-  ## Cấu trúc thư mục
+### Bài 20 – Phòng thí nghiệm hiệu ứng ảnh với CSS3 & SVG Filter
+
+Thư mục: [`ex20/`](ex20/)
+
+Trang thử nghiệm 13 hiệu ứng ảnh: Gray, Xray, Invert, FlipH, FlipV, Glow, Shadow,
+Bold Shadow, DropShadow, Blur, Wave, Mask, Alpha. Bấm nút để đổi hiệu ứng, nút đang chọn sáng màu xanh.
+
+Điểm nổi bật:
+- Thuộc tính `filter`: `grayscale`, `invert`, `blur`, `drop-shadow`
+- `transform: scale(-1, 1)` và `scale(1, -1)` để lật ảnh
+- Bộ lọc SVG `<filter id="song">` (`feTurbulence` + `feDisplacementMap`) tạo gợn sóng
+- Chữ vàng ánh kim bằng `linear-gradient` và `background-clip: text`
+- Mặt nạ ảnh bằng `mask-image: radial-gradient(...)`
+- Chuyển hiệu ứng mượt bằng `transition` kết hợp biến CSS (`--g`, `--inv`, ...)
+- Đổi hiệu ứng bằng JavaScript thuần, nút điều khiển có `aria-pressed`
+
+## Cấu trúc thư mục
 
 ```
 cse122-2551271231/
